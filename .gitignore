@@ -1,0 +1,8 @@
+config.php
+telegram/config.php
+mail_track/config.php
+.user.ini
+*.bak*
+*.log
+_dev_login.php
+.vscode/

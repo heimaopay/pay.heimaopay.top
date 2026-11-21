@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>收款码地区匹配 · heimaopay</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f7fa;color:#1a2a4a;line-height:1.75;font-size:14px}
+a{color:#165DFF;text-decoration:none}a:hover{text-decoration:underline}
+code{background:#eef2f7;color:#c7254e;padding:2px 6px;border-radius:4px;font-family:Consolas,Monaco,monospace;font-size:13px}
+pre{background:#1e1e2e;color:#e4e4e7;padding:16px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.6;margin:12px 0}
+.topbar{position:fixed;top:0;left:0;right:0;height:60px;background:linear-gradient(135deg,#f59e0b,#92400e);color:#fff;display:flex;align-items:center;padding:0 24px;z-index:100;box-shadow:0 2px 12px rgba(13,71,161,.2)}
+.topbar .logo{font-size:18px;font-weight:800;letter-spacing:2px}
+.topbar .subtitle{margin-left:12px;font-size:13px;opacity:.85;padding-left:12px;border-left:1px solid rgba(255,255,255,.3)}
+.topbar .right{margin-left:auto}
+.topbar .right a{color:#fff;font-size:13px;padding:6px 14px;border:1px solid rgba(255,255,255,.35);border-radius:20px;text-decoration:none}
+.topbar .right a:hover{background:rgba(255,255,255,.15);text-decoration:none}
+.layout{display:flex;max-width:1240px;margin:80px auto 40px;padding:0 20px;gap:24px;align-items:flex-start}
+.sidebar{width:220px;flex-shrink:0;background:#fff;border-radius:12px;padding:16px 0;box-shadow:0 2px 12px rgba(15,23,42,.06);position:sticky;top:80px;max-height:calc(100vh - 100px);overflow-y:auto}
+.sidebar::-webkit-scrollbar{width:6px}.sidebar::-webkit-scrollbar-thumb{background:#d5dce8;border-radius:3px}
+.toc-cat{padding:12px 20px 6px;font-size:11px;color:#7a8699;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.toc-item{display:block;padding:8px 20px 8px 28px;font-size:13.5px;color:#475569;transition:.15s;border-left:3px solid transparent}
+.toc-item:hover{background:#f0f7ff;color:#165DFF;text-decoration:none}
+.toc-item.active{background:#eef6ff;color:#165DFF;border-left-color:#165DFF;font-weight:700}
+.main{flex:1;min-width:0}
+.page-header{background:#fff;border-radius:12px;padding:28px 32px;margin-bottom:20px;box-shadow:0 2px 12px rgba(15,23,42,.06)}
+.page-header h1{font-size:24px;font-weight:800;color:#92400e;margin-bottom:8px}
+.page-header p{color:#7a8699;font-size:13.5px}
+.block{background:#fff;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 12px rgba(15,23,42,.06);scroll-margin-top:80px;overflow:hidden}
+.block-head{padding:20px 32px;border-bottom:1px solid #eef2f7;background:#fafbfd}
+.block-head h2{font-size:18px;font-weight:800;color:#92400e;padding-left:12px;border-left:4px solid #f59e0b;line-height:1.3}
+.block-body{padding:24px 32px}
+.block-body h3{font-size:15px;font-weight:700;color:#1a2a4a;margin:20px 0 10px}
+.block-body p{margin:8px 0;color:#475569;font-size:14px;line-height:1.75}
+.block-body ul,.block-body ol{margin:8px 0 8px 22px;color:#475569}
+.block-body li{margin:4px 0}
+.note{background:#fff7e6;border-left:3px solid #f59e0b;padding:10px 14px;border-radius:6px;color:#92400e;font-size:13px;margin:12px 0}
+.note.red{background:#fef2f2;border-left-color:#dc2626;color:#991b1b}
+.note.green{background:#f0fdf4;border-left-color:#16a34a;color:#166534}
+.note.blue{background:#eff6ff;border-left-color:#2563eb;color:#0948C7}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px;border-radius:8px;overflow:hidden}
+th{background:#f0f5ff;color:#1a2a4a;font-weight:700;text-align:left;padding:10px 12px;border-bottom:2px solid #e0e7f0;font-size:13px}
+td{padding:10px 12px;border-bottom:1px solid #eef2f7;color:#475569;vertical-align:top;word-break:break-word}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fafbfd}
+.step{display:flex;gap:14px;margin:16px 0;padding:16px;background:#fafbfd;border-radius:10px}
+.step .num{flex-shrink:0;width:32px;height:32px;background:#f59e0b;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.step .text{flex:1;color:#475569;font-size:13.5px;line-height:1.7}
+.step .text b{color:#1a2a4a;display:block;margin-bottom:4px;font-size:14px}
+@media (max-width:820px){.layout{flex-direction:column;padding:0 12px;margin-top:72px}.sidebar{width:100%;position:static;max-height:none}.block-head,.block-body{padding:16px 20px}table{font-size:12px}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="logo">heimaopay</span>
+  <span class="subtitle">收款码地区匹配</span>
+  <div class="right"><a href="/help/">📚 返回文档中心</a></div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="toc-cat">📑 目录</div>
+    <a class="toc-item" href="#intro">功能简介</a>
+<a class="toc-item" href="#upload">上传时填写地区</a>
+<a class="toc-item" href="#logic">匹配逻辑</a>
+<a class="toc-item" href="#example">场景示例</a>
+<a class="toc-item" href="#tips">使用建议</a>
+  </aside>
+  <main class="main">
+    <div class="page-header">
+      <h1>🗺️ 收款码地区匹配</h1>
+      <p>上传收款码时填省份，客户支付时按 IP 自动匹配对应的码</p>
+    </div>
+    <section class="block" id="intro">
+<div class="block-head"><h2>功能简介</h2></div>
+<div class="block-body">
+<p>平时你的收款码是随机分配的，谁扫到哪个码就用哪个。现在你可以：</p>
+<ul>
+<li>给每个收款码标记「归属省份」（如广东、江苏）</li>
+<li>客户付款时，系统自动识别 IP 省份</li>
+<li>优先用该省的收款码，没有则用通用码</li>
+</ul>
+<p><b>为什么要按地区匹配？</b></p>
+<ul>
+<li>降低风控：异地支付容易被风控拦截，本地码更安全</li>
+<li>提高成功率：客户扫到本省商户的码，更容易支付成功</li>
+<li>分散风险：不把所有的单都压在一个码上</li>
+</ul>
+</div>
+</section>
+
+<section class="block" id="upload">
+<div class="block-head"><h2>上传时填写地区</h2></div>
+<div class="block-body">
+<div class="step"><div class="num">1</div><div class="text"><b>进入「收款码管理」</b>商户后台 → 侧边栏 → 收款码管理</div></div>
+<div class="step"><div class="num">2</div><div class="text"><b>点「上传收款码」</b>选择收款码图片，填写其他必填项</div></div>
+<div class="step"><div class="num">3</div><div class="text"><b>填写「归属地区」</b>下拉选择省份（可选填城市），如「广东 / 深圳」</div></div>
+<div class="step"><div class="num">4</div><div class="text"><b>保存</b>该收款码就绑定了省份属性</div></div>
+<div class="note blue"><b>归属地区是选填的：</b>不填 = 通用码，任何地区都能用。填了 = 只匹配该省客户（或作为该省优先）。</div>
+<h3>修改已有收款码的地区</h3>
+<p>在收款码列表里点对应码的「编辑」→ 修改「归属地区」→ 保存。已上传的码随时可改。</p>
+</div>
+</section>
+
+<section class="block" id="logic">
+<div class="block-head"><h2>匹配逻辑</h2></div>
+<div class="block-body">
+<p>客户下单时，系统按以下顺序选码：</p>
+<table>
+<thead><tr><th>优先级</th><th>情况</th><th>结果</th></tr></thead>
+<tbody>
+<tr><td>1️⃣ 最高</td><td>客户 IP 在广东 + 有「广东」码</td><td>走广东码</td></tr>
+<tr><td>2️⃣ 次高</td><td>客户 IP 在广东 + 有「广东·深圳」码 + 客户在深圳</td><td>走深圳码（城市也匹配）</td></tr>
+<tr><td>3️⃣ 兜底</td><td>客户 IP 在广东 + 没广东码 + 有通用码</td><td>走通用码</td></tr>
+<tr><td>4️⃣ 拒绝</td><td>客户 IP 在广东 + 只有江苏码 + 无通用码</td><td>不下单，提示无可用收款码</td></tr>
+<tr><td>5️⃣ 未知 IP</td><td>客户 IP 识别不出省份</td><td>只走通用码</td></tr>
+</tbody>
+</table>
+<div class="note red"><b>关键：其他省的码不会被误用。</b>广东客户不会扫到江苏码，避免异地风控。</div>
+</div>
+</section>
+
+<section class="block" id="example">
+<div class="block-head"><h2>场景示例</h2></div>
+<div class="block-body">
+<h3>场景 1：单省商户</h3>
+<p>你只有一个广东收款码。<br>
+→ 广东客户：走广东码<br>
+→ 江苏客户：无匹配，不下单（除非你上传通用码）</p>
+
+<h3>场景 2：多省商户</h3>
+<p>你有广东、江苏、浙江三个省的码。<br>
+→ 广东客户：走广东码<br>
+→ 江苏客户：走江苏码<br>
+→ 浙江客户：走浙江码<br>
+→ 上海客户：无匹配，走通用码（如果你有上传）</p>
+
+<h3>场景 3：单省 + 通用</h3>
+<p>你有广东码 + 建行通用码。<br>
+→ 广东客户：优先广东码<br>
+→ 其他省客户：走建行通用码<br>
+→ 全国都能下单</p>
+
+<h3>场景 4：多个同省码</h3>
+<p>你上传了 5 个广东码。<br>
+→ 系统按「使用次数最少」排序，平均分摊<br>
+→ 避免某个码被用太频繁触发风控</p>
+</div>
+</section>
+
+<section class="block" id="tips">
+<div class="block-head"><h2>使用建议</h2></div>
+<div class="block-body">
+<ul>
+<li><b>主推地区上传本省码</b>：你主要收哪些省的单，就上传对应省的码</li>
+<li><b>至少上传 1-2 个通用码</b>：防止客户所在省没有专属码时无法下单</li>
+<li><b>同省多码分散</b>：一个省多传几张，系统会轮流用，降低单码风控</li>
+<li><b>定期检查</b>：看每个码的「使用次数」，明显偏高的排查一下</li>
+<li><b>测试验证</b>：上传新码后，用手机数据流量测试，看是否走对码</li>
+</ul>
+<div class="note green"><b>提示：</b>系统识别客户 IP 用的是真实公网 IP（穿透代理），准确率较高。</div>
+</div>
+</section>
+  </main>
+</div>
+<script>
+var items=document.querySelectorAll('.toc-item');var secs=document.querySelectorAll('.block');
+function os(){var y=window.scrollY+120;var cur='';secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});items.forEach(function(a){a.classList.remove('active');if(a.getAttribute('href')==='#'+cur)a.classList.add('active')})}
+window.addEventListener('scroll',os);os();
+items.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(this.getAttribute('href'));if(t){window.scrollTo({top:t.offsetTop-70,behavior:'smooth'});history.replaceState(null,'',this.getAttribute('href'))}})});
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>🔗 全站导航测试</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f7fa;padding:24px;line-height:1.7;color:#1f2937}
+h1{color:#0d5cd6;margin-bottom:8px;font-size:24px}
+.tip{color:#888;font-size:13px;margin-bottom:24px}
+.section{background:#fff;border-radius:12px;padding:20px 24px;margin-bottom:18px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.section h2{font-size:16px;color:#1677ff;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid #e6edf7}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+a{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f8fafc;border:1px solid #e6ebf2;border-radius:8px;text-decoration:none;color:#1f2937;font-size:13.5px;transition:.15s}
+a:hover{background:#eaf2ff;border-color:#1677ff;color:#0d5cd6}
+a::before{content:'▸';color:#94a3b8;font-weight:700}
+.badge{display:inline-block;font-size:10px;padding:1px 6px;border-radius:8px;margin-left:4px;font-weight:700}
+.new{background:#dbeafe;color:#1e40af}
+.hot{background:#fee2e2;color:#991b1b}
+.hint{font-size:12px;color:#94a3b8;margin-top:8px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<h1>🔗 全站导航测试</h1>
+<div class="tip">点击任意链接直接跳转验证功能。已登录的会话会保持。</div>
+
+<div class="section">
+<h2>🚀 首页 & 核心</h2>
+<div class="links">
+<a href="/" target="_blank">站点首页</a>
+<a href="/buy_apk.php" target="_blank">APK 营销页</a>
+<a href="/help/" target="_blank">帮助中心</a>
+<a href="/doc.html" target="_blank">V2 接口文档</a>
+<a href="/doc-v1.html" target="_blank">V1 接口文档</a>
+</div>
+</div>
+
+<div class="section">
+<h2>👤 商户后台（user/）</h2>
+<div class="links">
+<a href="/user/" target="_blank">商户中心首页</a>
+<a href="/user/login.php" target="_blank">登录</a>
+<a href="/user/reg.php" target="_blank">注册</a>
+<a href="/user/service.php" target="_blank">系统服务<span class="badge new">新</span></a>
+<a href="/user/license.php" target="_blank">我的激活码<span class="badge new">新</span></a>
+<a href="/user/order.php" target="_blank">订单管理</a>
+<a href="/user/qrcode/" target="_blank">收款码管理</a>
+<a href="/user/recharge.php" target="_blank">余额充值</a>
+<a href="/user/apply.php" target="_blank">申请提现</a>
+<a href="/user/mail_push.php" target="_blank">邮件推送</a>
+<a href="/user/mail_marketing/index.php" target="_blank">邮件营销</a>
+<a href="/user/mail_marketing/templates.php" target="_blank">邮件模板</a>
+<a href="/user/mail_marketing/track_sdk.php" target="_blank">追踪接入</a>
+<a href="/user/telegram.php" target="_blank">机器人管理</a>
+<a href="/user/userinfo.php" target="_blank">个人资料</a>
+<a href="/user/editinfo.php" target="_blank">修改资料</a>
+</div>
+</div>
+
+<div class="section">
+<h2>⚙️ 管理后台（admin/）</h2>
+<div class="links">
+<a href="/admin/" target="_blank">管理首页</a>
+<a href="/admin/service.php" target="_blank">⭐ 系统服务管理<span class="badge hot">核心</span></a>
+<a href="/admin/ulist.php" target="_blank">用户列表</a>
+<a href="/admin/license.php" target="_blank">授权码管理</a>
+<a href="/admin/qrcode/" target="_blank">收款码管理</a>
+<a href="/admin/order.php" target="_blank">订单管理</a>
+<a href="/admin/export.php" target="_blank">导出订单</a>
+<a href="/admin/buyerstat.php" target="_blank">支付用户统计</a>
+<a href="/admin/blacklist.php" target="_blank">黑名单管理</a>
+<a href="/admin/record.php" target="_blank">资金明细</a>
+<a href="/admin/ustat.php" target="_blank">支付统计</a>
+<a href="/admin/domain.php" target="_blank">授权域名</a>
+<a href="/admin/glist.php" target="_blank">用户组设置</a>
+<a href="/admin/group.php" target="_blank">用户组购买</a>
+</div>
+</div>
+
+<div class="section">
+<h2>🔌 支付接口（admin/）</h2>
+<div class="links">
+<a href="/admin/pay_channel.php" target="_blank">支付通道</a>
+<a href="/admin/pay_type.php" target="_blank">支付方式</a>
+<a href="/admin/pay_plugin.php" target="_blank">支付插件</a>
+<a href="/admin/pay_roll.php" target="_blank">支付通道轮询</a>
+<a href="/admin/pay_weixin.php" target="_blank">公众号小程序</a>
+<a href="/admin/applyments_channel.php" target="_blank">进件渠道管理</a>
+<a href="/admin/applyments_merchant.php" target="_blank">进件商户管理</a>
+</div>
+</div>
+
+<div class="section">
+<h2>🎛 系统设置（admin/）</h2>
+<div class="links">
+<a href="/admin/set.php?mod=site" target="_blank">🏠 网站信息配置</a>
+<a href="/admin/set.php?mod=pay" target="_blank">💳 支付相关配置</a>
+<a href="/admin/set.php?mod=risk" target="_blank">🛡️ 风控检测配置</a>
+<a href="/admin/set.php?mod=settle" target="_blank">📊 结算规则配置</a>
+<a href="/admin/set.php?mod=transfer" target="_blank">💸 转账付款配置</a>
+<a href="/admin/set.php?mod=oauth" target="_blank">🔐 快捷登录配置</a>
+<a href="/admin/set.php?mod=notice" target="_blank">🔔 消息提醒配置</a>
+<a href="/admin/set.php?mod=certificate" target="_blank">🪪 实名认证配置</a>
+<a href="/admin/set.php?mod=template" target="_blank">🎨 首页模板配置</a>
+<a href="/admin/set.php?mod=mail" target="_blank">📧 邮箱与短信配置</a>
+<a href="/admin/set.php?mod=upimg" target="_blank">🖼️ 网站Logo上传</a>
+<a href="/admin/set.php?mod=cron" target="_blank">⏰ 计划任务配置</a>
+<a href="/admin/set.php?mod=proxy" target="_blank">🌐 中转代理配置</a>
+<a href="/admin/set.php?mod=account" target="_blank">🔑 修改密码</a>
+<a href="/admin/gonggao.php" target="_blank">📢 网站公告配置</a>
+<a href="/admin/telegram.php" target="_blank">🤖 机器人配置</a>
+<a href="/admin/set_totp.php" target="_blank">🔐 谷歌验证器</a>
+<a href="/admin/iproute.php" target="_blank">🗺️ 地区智能路由</a>
+<a href="/admin/set_wxkf.php" target="_blank">💬 H5跳转微信客服支付</a>
+</div>
+</div>
+
+<div class="section">
+<h2>📚 帮助 & 日志（admin/）</h2>
+<div class="links">
+<a href="/admin/risk.php" target="_blank">风控记录</a>
+<a href="/admin/log.php" target="_blank">登录日志</a>
+<a href="/admin/clean.php" target="_blank">数据清理</a>
+<a href="/admin/gettoken.php" target="_blank">获取用户标识</a>
+</div>
+</div>
+
+<div class="section">
+<h2>📦 其他功能（折叠）</h2>
+<div class="links">
+<a href="/admin/slist.php" target="_blank">结算管理</a>
+<a href="/admin/settle.php" target="_blank">批量结算</a>
+<a href="/admin/transfer.php" target="_blank">付款记录</a>
+<a href="/admin/transfer_add.php" target="_blank">新增付款</a>
+<a href="/admin/transfer_red.php" target="_blank">创建红包</a>
+<a href="/admin/transfer_stat.php" target="_blank">付款统计</a>
+<a href="/admin/transfer_export.php" target="_blank">导出付款记录</a>
+<a href="/admin/ps_receiver.php" target="_blank">分账规则</a>
+<a href="/admin/ps_order.php" target="_blank">分账记录</a>
+</div>
+</div>
+
+<div class="section">
+<h2>📖 帮助文档</h2>
+<div class="links">
+<a href="/help/docs/商户对接文档.html" target="_blank">商户对接文档<span class="badge hot">核心</span></a>
+<a href="/help/docs/listener.html" target="_blank">监听 App 使用说明</a>
+<a href="/help/docs/订单管理说明.html" target="_blank">订单管理说明</a>
+<a href="/help/docs/收款码推送说明.html" target="_blank">收款码推送配置</a>
+<a href="/help/docs/收款码推送方案.html" target="_blank">收款码推送方案</a>
+<a href="/help/docs/收款码地区匹配.html" target="_blank">收款码地区匹配</a>
+<a href="/help/docs/2FA开启教程.html" target="_blank">2FA 谷歌验证器</a>
+<a href="/help/docs/邮件推送说明.html" target="_blank">邮件推送配置</a>
+<a href="/help/docs/邮件营销系统.html" target="_blank">邮件营销系统</a>
+<a href="/help/docs/邮件模板管理.html" target="_blank">邮件模板管理</a>
+<a href="/help/docs/追踪接入指南.html" target="_blank">追踪接入指南</a>
+<a href="/help/docs/机器人创建.html" target="_blank">机器人创建</a>
+<a href="/help/docs/BotFather设置说明.html" target="_blank">BotFather 设置</a>
+<a href="/help/docs/机器人操作说明.html" target="_blank">机器人操作说明</a>
+<a href="/help/docs/TG推送限流.html" target="_blank">TG 推送限流</a>
+<a href="/help/docs/智能路由规则.html" target="_blank">智能路由规则</a>
+</div>
+</div>
+
+<div class="hint">
+💡 提示：<br>
+• 每个链接在新标签打开，方便对照<br>
+• 若某页 404，说明对应文件被删/未上传<br>
+• 商户端需登录后才能访问
+</div>
+
+</body>
+</html>

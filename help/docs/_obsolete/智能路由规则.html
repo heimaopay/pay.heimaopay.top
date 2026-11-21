@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>智能路由规则 · heimaopay</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f7fa;color:#1a2a4a;line-height:1.75;font-size:14px}
+a{color:#165DFF;text-decoration:none}a:hover{text-decoration:underline}
+code{background:#eef2f7;color:#c7254e;padding:2px 6px;border-radius:4px;font-family:Consolas,Monaco,monospace;font-size:13px}
+pre{background:#1e1e2e;color:#e4e4e7;padding:16px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.6;margin:12px 0}
+.topbar{position:fixed;top:0;left:0;right:0;height:60px;background:linear-gradient(135deg,#8e44ad,#5b21b6);color:#fff;display:flex;align-items:center;padding:0 24px;z-index:100;box-shadow:0 2px 12px rgba(13,71,161,.2)}
+.topbar .logo{font-size:18px;font-weight:800;letter-spacing:2px}
+.topbar .subtitle{margin-left:12px;font-size:13px;opacity:.85;padding-left:12px;border-left:1px solid rgba(255,255,255,.3)}
+.topbar .right{margin-left:auto}
+.topbar .right a{color:#fff;font-size:13px;padding:6px 14px;border:1px solid rgba(255,255,255,.35);border-radius:20px;text-decoration:none}
+.topbar .right a:hover{background:rgba(255,255,255,.15);text-decoration:none}
+.layout{display:flex;max-width:1240px;margin:80px auto 40px;padding:0 20px;gap:24px;align-items:flex-start}
+.sidebar{width:220px;flex-shrink:0;background:#fff;border-radius:12px;padding:16px 0;box-shadow:0 2px 12px rgba(15,23,42,.06);position:sticky;top:80px;max-height:calc(100vh - 100px);overflow-y:auto}
+.sidebar::-webkit-scrollbar{width:6px}.sidebar::-webkit-scrollbar-thumb{background:#d5dce8;border-radius:3px}
+.toc-cat{padding:12px 20px 6px;font-size:11px;color:#7a8699;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.toc-item{display:block;padding:8px 20px 8px 28px;font-size:13.5px;color:#475569;transition:.15s;border-left:3px solid transparent}
+.toc-item:hover{background:#f0f7ff;color:#165DFF;text-decoration:none}
+.toc-item.active{background:#eef6ff;color:#165DFF;border-left-color:#165DFF;font-weight:700}
+.main{flex:1;min-width:0}
+.page-header{background:#fff;border-radius:12px;padding:28px 32px;margin-bottom:20px;box-shadow:0 2px 12px rgba(15,23,42,.06)}
+.page-header h1{font-size:24px;font-weight:800;color:#5b21b6;margin-bottom:8px}
+.page-header p{color:#7a8699;font-size:13.5px}
+.block{background:#fff;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 12px rgba(15,23,42,.06);scroll-margin-top:80px;overflow:hidden}
+.block-head{padding:20px 32px;border-bottom:1px solid #eef2f7;background:#fafbfd}
+.block-head h2{font-size:18px;font-weight:800;color:#5b21b6;padding-left:12px;border-left:4px solid #8e44ad;line-height:1.3}
+.block-body{padding:24px 32px}
+.block-body h3{font-size:15px;font-weight:700;color:#1a2a4a;margin:20px 0 10px}
+.block-body p{margin:8px 0;color:#475569;font-size:14px;line-height:1.75}
+.block-body ul,.block-body ol{margin:8px 0 8px 22px;color:#475569}
+.block-body li{margin:4px 0}
+.note{background:#fff7e6;border-left:3px solid #f59e0b;padding:10px 14px;border-radius:6px;color:#92400e;font-size:13px;margin:12px 0}
+.note.red{background:#fef2f2;border-left-color:#dc2626;color:#991b1b}
+.note.green{background:#f0fdf4;border-left-color:#16a34a;color:#166534}
+.note.blue{background:#eff6ff;border-left-color:#2563eb;color:#0948C7}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px;border-radius:8px;overflow:hidden}
+th{background:#f0f5ff;color:#1a2a4a;font-weight:700;text-align:left;padding:10px 12px;border-bottom:2px solid #e0e7f0;font-size:13px}
+td{padding:10px 12px;border-bottom:1px solid #eef2f7;color:#475569;vertical-align:top;word-break:break-word}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#fafbfd}
+.step{display:flex;gap:14px;margin:16px 0;padding:16px;background:#fafbfd;border-radius:10px}
+.step .num{flex-shrink:0;width:32px;height:32px;background:#8e44ad;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+.step .text{flex:1;color:#475569;font-size:13.5px;line-height:1.7}
+.step .text b{color:#1a2a4a;display:block;margin-bottom:4px;font-size:14px}
+@media (max-width:820px){.layout{flex-direction:column;padding:0 12px;margin-top:72px}.sidebar{width:100%;position:static;max-height:none}.block-head,.block-body{padding:16px 20px}table{font-size:12px}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="logo">heimaopay</span>
+  <span class="subtitle">智能路由</span>
+  <div class="right"><a href="/help/">📚 返回文档中心</a></div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="toc-cat">📑 目录</div>
+    <a class="toc-item" href="#intro">功能简介</a>
+<a class="toc-item" href="#how">匹配优先级</a>
+<a class="toc-item" href="#types">6 种匹配类型</a>
+<a class="toc-item" href="#channel">通道归属兜底</a>
+<a class="toc-item" href="#admin">后台使用</a>
+<a class="toc-item" href="#log">日志查看</a>
+  </aside>
+  <main class="main">
+    <div class="page-header">
+      <h1>🛣 智能路由规则</h1>
+      <p>根据客户 IP、设备、UID 等自动选择收款通道，提高转化率</p>
+    </div>
+    <section class="block" id="intro">
+<div class="block-head"><h2>功能简介</h2></div>
+<div class="block-body">
+<p>智能路由让系统根据客户的 <b>IP 归属地、运营商、设备、UID</b> 等信息，自动选择最合适的收款通道。</p>
+<p><b>为什么需要？</b></p>
+<ul>
+<li>不同地区的客户，某些通道可能更容易支付成功</li>
+<li>某些通道只能收特定省份的钱</li>
+<li>按业务规则指定特定客户走特定通道</li>
+</ul>
+<div class="note green"><b>安全设计：</b>路由系统只影响「选通道」这一步，命中规则才覆盖原逻辑，未命中/出错则完全走原逻辑，不影响正常下单。</div>
+</div>
+</section>
+
+<section class="block" id="how">
+<div class="block-head"><h2>匹配优先级</h2></div>
+<div class="block-body">
+<p>系统按以下顺序尝试匹配，<b>先命中先使用</b>：</p>
+<div class="step"><div class="num">1</div><div class="text"><b>手工规则</b>在「路由后台」里建的规则（按 priority 从小到大依次尝试）</div></div>
+<div class="step"><div class="num">2</div><div class="text"><b>通道归属兜底</b>通道自身标记的「归属省份」与客户 IP 匹配</div></div>
+<div class="step"><div class="num">3</div><div class="text"><b>原逻辑回退</b>前面的都不命中，走系统默认的通道选择逻辑</div></div>
+<div class="note">通道命中后还会做二次校验：通道启用状态 / 类型匹配 / 金额范围 / 时间窗口。任一不过则回退。</div>
+</div>
+</section>
+
+<section class="block" id="types">
+<div class="block-head"><h2>6 种匹配类型</h2></div>
+<div class="block-body">
+<table>
+<thead><tr><th>类型</th><th>说明</th><th>例子</th></tr></thead>
+<tbody>
+<tr><td>按省份</td><td>客户 IP 归属省份在列表里</td><td>广东 → 走 USDT 通道</td></tr>
+<tr><td>按运营商</td><td>客户 ISP 含关键词</td><td>电信 → 走通道A</td></tr>
+<tr><td>按设备</td><td>客户设备类型匹配</td><td>手机 → 走 H5 通道</td></tr>
+<tr><td>按UID</td><td>指定商户 UID</td><td>UID 1000 → 走通道X</td></tr>
+<tr><td>按IP段</td><td>客户 IP 在某个范围</td><td>1.1.1.0~1.1.1.255 → 走通道Y</td></tr>
+<tr><td>按权重</td><td>多通道按权重随机分配</td><td>通道A 70% / 通道B 30%</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="block" id="channel">
+<div class="block-head"><h2>通道归属兜底</h2></div>
+<div class="block-body">
+<p>通道（`pay_channel`）有一个「归属省份」字段，可以在后台编辑通道时填写。</p>
+<h3>兜底逻辑</h3>
+<ul>
+<li>客户 IP 在广东 + 有一个通道归属「广东」→ 走这个通道</li>
+<li>客户 IP 在广东 + 没有归属广东的通道 → 走「通用通道」（未填归属的）</li>
+<li>客户 IP 在广东 + 只有归属江苏的通道 → 不选，走原逻辑</li>
+<li>客户 IP 识别不出省份 → 只走通用通道</li>
+</ul>
+<div class="note">通道归属兜底只在<b>手工规则全部不命中</b>时才生效。想强制覆盖，请建一条手工规则。</div>
+</div>
+</section>
+
+<section class="block" id="admin">
+<div class="block-head"><h2>后台使用</h2></div>
+<div class="block-body">
+<p><b>访问：</b>你的域名 + <code>/route/admin/</code>（首次登录用 `route/config.php` 里配置的密码）</p>
+<h3>添加规则</h3>
+<div class="step"><div class="num">1</div><div class="text"><b>规则名</b>自己看得懂的说明，如「广东走USDT」</div></div>
+<div class="step"><div class="num">2</div><div class="text"><b>优先级</b>数字小的先匹配（建议 10 / 20 / 100）</div></div>
+<div class="step"><div class="num">3</div><div class="text"><b>匹配类型 + 值</b>选择省份则勾选省份，选择 UID 则填 UID 列表</div></div>
+<div class="step"><div class="num">4</div><div class="text"><b>目标通道</b>命中后使用哪个通道</div></div>
+<div class="step"><div class="num">5</div><div class="text"><b>保存</b>立即生效（无需重启服务）</div></div>
+</div>
+</section>
+
+<section class="block" id="log">
+<div class="block-head"><h2>日志查看</h2></div>
+<div class="block-body">
+<p>后台「路由日志」页会记录每次下单的路由决策：</p>
+<ul>
+<li>时间 / 订单号 / 客户 IP / 省份 / 城市 / 运营商 / 设备</li>
+<li>命中的规则名（手工规则显示规则名，通道归属兜底显示 <code>[通道归属]广东</code>）</li>
+<li>最终使用的通道名</li>
+</ul>
+<p>日志按时间倒序，可按 IP / 规则名筛选。</p>
+<div class="note red"><b>📅 数据保留 7 天：</b>日志只保留 7 天，需要长期分析请定期导出。</div>
+</div>
+</section>
+  </main>
+</div>
+<script>
+var items=document.querySelectorAll('.toc-item');var secs=document.querySelectorAll('.block');
+function os(){var y=window.scrollY+120;var cur='';secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id});items.forEach(function(a){a.classList.remove('active');if(a.getAttribute('href')==='#'+cur)a.classList.add('active')})}
+window.addEventListener('scroll',os);os();
+items.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(this.getAttribute('href'));if(t){window.scrollTo({top:t.offsetTop-70,behavior:'smooth'});history.replaceState(null,'',this.getAttribute('href'))}})});
+</script>
+</body>
+</html>
